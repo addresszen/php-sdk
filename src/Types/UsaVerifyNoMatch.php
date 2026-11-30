@@ -26,78 +26,88 @@ final class UsaVerifyNoMatch implements ResponseContract
     private function __construct(
         /**
          * Originally submitted query
+         *
+         * @var string
          */
-        public readonly string $query,
+        public readonly mixed $query,
         /**
          * Originally submitted city
+         *
+         * @var string
          */
-        public readonly string $queryCity,
+        public readonly mixed $queryCity,
         /**
          * Originally submitted state
+         *
+         * @var string
          */
-        public readonly string $queryState,
+        public readonly mixed $queryState,
         /**
          * Originally submitted zip_code
+         *
+         * @var string
          */
-        public readonly string $queryZipCode,
+        public readonly mixed $queryZipCode,
         /**
          * Nearest matching address
          *
          * @var array<string, mixed>|null
          */
-        public readonly ?array $match,
+        public readonly mixed $match,
         /**
          * @var 0
          */
-        public readonly int $count,
+        public readonly mixed $count,
         /**
          * @var 0
          */
-        public readonly int $fit,
+        public readonly mixed $fit,
         /**
          * @var 0
          */
-        public readonly int $confidence,
+        public readonly mixed $confidence,
         /**
          * Why the address could not be verified, for people to read. For example `Address not found`, `House number not valid for this street`, `Invalid city, state or ZIP code` or `Address could not be parsed`.
+         *
+         * @var string
          */
-        public readonly string $matchInformation,
+        public readonly mixed $matchInformation,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $addressLineOne,
+        public readonly mixed $addressLineOne,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $addressLineTwo,
+        public readonly mixed $addressLineTwo,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $city,
+        public readonly mixed $city,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $state,
+        public readonly mixed $state,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $zipCode,
+        public readonly mixed $zipCode,
         /**
          * Empty if no match
          *
          * @var ''
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
     ) {}
 
     /**
@@ -106,21 +116,21 @@ final class UsaVerifyNoMatch implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            query: $attributes['query'] ?? throw self::missing('query'),
-            queryCity: $attributes['query_city'] ?? throw self::missing('query_city'),
-            queryState: $attributes['query_state'] ?? throw self::missing('query_state'),
-            queryZipCode: $attributes['query_zip_code'] ?? throw self::missing('query_zip_code'),
+            query: self::string($attributes['query'] ?? null),
+            queryCity: self::string($attributes['query_city'] ?? null),
+            queryState: self::string($attributes['query_state'] ?? null),
+            queryZipCode: self::string($attributes['query_zip_code'] ?? null),
             match: $attributes['match'] ?? null,
-            count: $attributes['count'] ?? throw self::missing('count'),
-            fit: $attributes['fit'] ?? throw self::missing('fit'),
-            confidence: $attributes['confidence'] ?? throw self::missing('confidence'),
-            matchInformation: $attributes['match_information'] ?? throw self::missing('match_information'),
-            addressLineOne: $attributes['address_line_one'] ?? throw self::missing('address_line_one'),
-            addressLineTwo: $attributes['address_line_two'] ?? throw self::missing('address_line_two'),
-            city: $attributes['city'] ?? throw self::missing('city'),
-            state: $attributes['state'] ?? throw self::missing('state'),
-            zipCode: $attributes['zip_code'] ?? throw self::missing('zip_code'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
+            count: $attributes['count'] ?? null,
+            fit: $attributes['fit'] ?? null,
+            confidence: $attributes['confidence'] ?? null,
+            matchInformation: self::string($attributes['match_information'] ?? null),
+            addressLineOne: $attributes['address_line_one'] ?? null,
+            addressLineTwo: $attributes['address_line_two'] ?? null,
+            city: $attributes['city'] ?? null,
+            state: $attributes['state'] ?? null,
+            zipCode: $attributes['zip_code'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
         );
     }
 

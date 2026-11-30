@@ -28,202 +28,274 @@ final class UsaCassVerifiedAddress implements ResponseContract
     private function __construct(
         /**
          * Primary delivery address
+         *
+         * @var string
          */
-        public readonly string $address1,
+        public readonly mixed $address1,
         /**
          * Secondary address information
+         *
+         * @var string
          */
-        public readonly string $address2,
+        public readonly mixed $address2,
         /**
          * Additional secondary address information
+         *
+         * @var string
          */
-        public readonly string $address3,
+        public readonly mixed $address3,
         /**
          * Area code. Also known as Numbering Plan Area (NPA) https://en.wikipedia.org/wiki/List_of_North_American_Numbering_Plan_area_codes
+         *
+         * @var string
          */
-        public readonly string $areaCode,
+        public readonly mixed $areaCode,
         /**
          * Data required to perform a Carrier Route sort
+         *
+         * @var string
          */
-        public readonly string $carrierRoute,
+        public readonly mixed $carrierRoute,
         /**
          * Character following the 5-digit or 9-digit ZIP Code. Part of the 11-digit barcode
+         *
+         * @var string
          */
-        public readonly string $checkDigit,
+        public readonly mixed $checkDigit,
         /**
          * City name
+         *
+         * @var string
          */
-        public readonly string $city,
+        public readonly mixed $city,
         /**
          * City Abbreviation. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $cityAbbreviation,
+        public readonly mixed $cityAbbreviation,
         /**
          * Identifies the Congressional District. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $congressionalDistrict,
+        public readonly mixed $congressionalDistrict,
         /**
          * ISO 3166 country code. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $countryCode,
+        public readonly mixed $countryCode,
         /**
          * Name of the county
+         *
+         * @var string
          */
-        public readonly string $county,
+        public readonly mixed $county,
         /**
          * Daylight saving time indicator
+         *
+         * @var bool
          */
-        public readonly bool $dayLightSavings,
+        public readonly mixed $dayLightSavings,
         /**
          * Last 2 digits of the primary street address number or Post Office box
+         *
+         * @var string
          */
-        public readonly string $deliveryPoint,
+        public readonly mixed $deliveryPoint,
         /**
          * Delivery Point Validation (DPV) Confirmation code.
          *
          * @var 'Y'|'S'|'D'|'N'|''
          */
-        public readonly string $dpv,
+        public readonly mixed $dpv,
         /**
          * Delivery Point Validation (DPV) CMRA code.
          *
          * @var 'Y'|'N'|''
          */
-        public readonly string $dpvCmra,
+        public readonly mixed $dpvCmra,
         /**
          * Delivery Point Validation (DPV) Footnotes. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $dpvFootnotes,
+        public readonly mixed $dpvFootnotes,
         /**
          * Delivery Point Validation (DPV) NoStat code.
          *
          * @var 'Y'|'N'|''
          */
-        public readonly string $dpvNoStat,
+        public readonly mixed $dpvNoStat,
         /**
          * Delivery Point Validation (DPV) Vacant code.
          *
          * @var 'Y'|'N'|''
          */
-        public readonly string $dpvVacant,
+        public readonly mixed $dpvVacant,
         /**
          * Enhanced Line of Travel. For arranging records in the order that a route is served by a carrier. eLOT sequencing, when combined with Carrier Route codes, may allow Enhanced Carrier Route (ECR) discounts to be claimed.
+         *
+         * @var string
          */
-        public readonly string $elot,
+        public readonly mixed $elot,
         /**
          * Internal accounting number used by the USPS® when Post Offices or ZIP Codes are discontinued and reassigned. The finance number reflects the geographic grouping of ZIP + 4 areas in which these changes can be made.
+         *
+         * @var string
          */
-        public readonly string $financeNumber,
+        public readonly mixed $financeNumber,
         /**
          * Federal Information Processing Standard code for a county. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $fipsCountyCode,
+        public readonly mixed $fipsCountyCode,
         /**
          * Company name in a business address
+         *
+         * @var string
          */
-        public readonly string $firm,
+        public readonly mixed $firm,
         /**
          * Letter codes returned by ZIP+4 encoding. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $footnotes,
+        public readonly mixed $footnotes,
         /**
          * Indicates whether the address was geo-coded
+         *
+         * @var bool
          */
-        public readonly bool $geoCoded,
+        public readonly mixed $geoCoded,
         /**
          * Indicates whether a record may benefit from LACS processing.
          *
          * @var 'L'|''
          */
-        public readonly string $lacsIndicator,
+        public readonly mixed $lacsIndicator,
         /**
          * LACSLink Footnote. Return Code returned by the LACSLink process when an accurate address match could not be made. These codes help identify the type of move and the type of deficiency in the record which prevents a match. Possible values: - 'A' Address matched - '00' No match - '09' The input record matched to a record in the master file, but the old address is a highrise default - '14' The input record matched to a record in the master file. The new address could not be converted to a deliverable address - '92' LACSLink Record: Secondary Number Dropped from Input Address - The input record matched to a master file record, but the input address had a secondary number and the master file record did not. The record is a ZIP + 4 street level or high-rise match - '' Address not submitted to LACSLink lookup
          *
          * @var 'A'|'00'|'09'|'14'|'92'|''
          */
-        public readonly string $lacsLinkFootnote,
+        public readonly mixed $lacsLinkFootnote,
         /**
          * LACSLink Indicator. Indicates whether the input address matched a record in the LACSLink database.
          *
          * @var 'Y'|'S'|'N'|''
          */
-        public readonly string $lacsLinkIndicator,
+        public readonly mixed $lacsLinkIndicator,
         /**
          * Latitude of the encoded address. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $latitude,
+        public readonly mixed $latitude,
         /**
          * Longitude of the encoded address. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $longitude,
+        public readonly mixed $longitude,
         /**
          * Information if a Private Mail Box (PMB) is found in an address. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedPmbDesignator,
+        public readonly mixed $parsedPmbDesignator,
         /**
          * Private Mail Box (PMB) number, if one is found in an address. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedPmbNumber,
+        public readonly mixed $parsedPmbNumber,
         /**
          * Notation following the street name indicating street direction. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedPostDirectional,
+        public readonly mixed $parsedPostDirectional,
         /**
          * Notation preceding the street name indicating street direction. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedPreDirectional,
+        public readonly mixed $parsedPreDirectional,
         /**
          * Number preceding the street name. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedPrimaryNumber,
+        public readonly mixed $parsedPrimaryNumber,
         /**
          * Street name. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedStreetName,
+        public readonly mixed $parsedStreetName,
         /**
          * Part of the delivery address line following the street name. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedSuffix,
+        public readonly mixed $parsedSuffix,
         /**
          * Identification of the secondary address unit. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedUnitDesignator,
+        public readonly mixed $parsedUnitDesignator,
         /**
          * Apartment or suite number. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $parsedUnitNumber,
+        public readonly mixed $parsedUnitNumber,
         /**
          * Residential Delivery Indicator (RDI). Indicates whether USPS classifies the delivery point as residential. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $rdi,
+        public readonly mixed $rdi,
         /**
          * Type of address record.
          *
          * @var 'C'|'F'|'G'|'H'|'M'|'P'|'R'|'S'|'U'|''
          */
-        public readonly string $recordType,
+        public readonly mixed $recordType,
         /**
          * Standard two-letter state abbreviation
+         *
+         * @var string
          */
-        public readonly string $state,
+        public readonly mixed $state,
         /**
          * Results of the SuiteLink lookup.
          *
          * @var ''|'00'|'A'
          */
-        public readonly string $suiteLinkFootnote,
+        public readonly mixed $suiteLinkFootnote,
         /**
          * Time zone. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $timeZone,
+        public readonly mixed $timeZone,
         /**
          * Urban name required in the address of all mail being delivered to Puerto Rico. Empty string if not present
+         *
+         * @var string
          */
-        public readonly string $urbanization,
+        public readonly mixed $urbanization,
         /**
          * 5-digit ZIP Code and the four additional digits
+         *
+         * @var string
          */
-        public readonly string $zipCode,
+        public readonly mixed $zipCode,
     ) {}
 
     /**
@@ -232,51 +304,51 @@ final class UsaCassVerifiedAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            address1: $attributes['address1'] ?? throw self::missing('address1'),
-            address2: $attributes['address2'] ?? throw self::missing('address2'),
-            address3: $attributes['address3'] ?? throw self::missing('address3'),
-            areaCode: $attributes['area_code'] ?? throw self::missing('area_code'),
-            carrierRoute: $attributes['carrier_route'] ?? throw self::missing('carrier_route'),
-            checkDigit: $attributes['check_digit'] ?? throw self::missing('check_digit'),
-            city: $attributes['city'] ?? throw self::missing('city'),
-            cityAbbreviation: $attributes['city_abbreviation'] ?? throw self::missing('city_abbreviation'),
-            congressionalDistrict: $attributes['congressional_district'] ?? throw self::missing('congressional_district'),
-            countryCode: $attributes['country_code'] ?? throw self::missing('country_code'),
-            county: $attributes['county'] ?? throw self::missing('county'),
-            dayLightSavings: $attributes['day_light_savings'] ?? throw self::missing('day_light_savings'),
-            deliveryPoint: $attributes['delivery_point'] ?? throw self::missing('delivery_point'),
-            dpv: $attributes['dpv'] ?? throw self::missing('dpv'),
-            dpvCmra: $attributes['dpv_cmra'] ?? throw self::missing('dpv_cmra'),
-            dpvFootnotes: $attributes['dpv_footnotes'] ?? throw self::missing('dpv_footnotes'),
-            dpvNoStat: $attributes['dpv_no_stat'] ?? throw self::missing('dpv_no_stat'),
-            dpvVacant: $attributes['dpv_vacant'] ?? throw self::missing('dpv_vacant'),
-            elot: $attributes['elot'] ?? throw self::missing('elot'),
-            financeNumber: $attributes['finance_number'] ?? throw self::missing('finance_number'),
-            fipsCountyCode: $attributes['fips_county_code'] ?? throw self::missing('fips_county_code'),
-            firm: $attributes['firm'] ?? throw self::missing('firm'),
-            footnotes: $attributes['footnotes'] ?? throw self::missing('footnotes'),
-            geoCoded: $attributes['geo_coded'] ?? throw self::missing('geo_coded'),
-            lacsIndicator: $attributes['lacs_indicator'] ?? throw self::missing('lacs_indicator'),
-            lacsLinkFootnote: $attributes['lacs_link_footnote'] ?? throw self::missing('lacs_link_footnote'),
-            lacsLinkIndicator: $attributes['lacs_link_indicator'] ?? throw self::missing('lacs_link_indicator'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            parsedPmbDesignator: $attributes['parsed_pmb_designator'] ?? throw self::missing('parsed_pmb_designator'),
-            parsedPmbNumber: $attributes['parsed_pmb_number'] ?? throw self::missing('parsed_pmb_number'),
-            parsedPostDirectional: $attributes['parsed_post_directional'] ?? throw self::missing('parsed_post_directional'),
-            parsedPreDirectional: $attributes['parsed_pre_directional'] ?? throw self::missing('parsed_pre_directional'),
-            parsedPrimaryNumber: $attributes['parsed_primary_number'] ?? throw self::missing('parsed_primary_number'),
-            parsedStreetName: $attributes['parsed_street_name'] ?? throw self::missing('parsed_street_name'),
-            parsedSuffix: $attributes['parsed_suffix'] ?? throw self::missing('parsed_suffix'),
-            parsedUnitDesignator: $attributes['parsed_unit_designator'] ?? throw self::missing('parsed_unit_designator'),
-            parsedUnitNumber: $attributes['parsed_unit_number'] ?? throw self::missing('parsed_unit_number'),
-            rdi: $attributes['rdi'] ?? throw self::missing('rdi'),
-            recordType: $attributes['record_type'] ?? throw self::missing('record_type'),
-            state: $attributes['state'] ?? throw self::missing('state'),
-            suiteLinkFootnote: $attributes['suite_link_footnote'] ?? throw self::missing('suite_link_footnote'),
-            timeZone: $attributes['time_zone'] ?? throw self::missing('time_zone'),
-            urbanization: $attributes['urbanization'] ?? throw self::missing('urbanization'),
-            zipCode: $attributes['zip_code'] ?? throw self::missing('zip_code'),
+            address1: self::string($attributes['address1'] ?? null),
+            address2: self::string($attributes['address2'] ?? null),
+            address3: self::string($attributes['address3'] ?? null),
+            areaCode: self::string($attributes['area_code'] ?? null),
+            carrierRoute: self::string($attributes['carrier_route'] ?? null),
+            checkDigit: self::string($attributes['check_digit'] ?? null),
+            city: self::string($attributes['city'] ?? null),
+            cityAbbreviation: self::string($attributes['city_abbreviation'] ?? null),
+            congressionalDistrict: self::string($attributes['congressional_district'] ?? null),
+            countryCode: self::string($attributes['country_code'] ?? null),
+            county: self::string($attributes['county'] ?? null),
+            dayLightSavings: $attributes['day_light_savings'] ?? null,
+            deliveryPoint: self::string($attributes['delivery_point'] ?? null),
+            dpv: $attributes['dpv'] ?? null,
+            dpvCmra: $attributes['dpv_cmra'] ?? null,
+            dpvFootnotes: self::string($attributes['dpv_footnotes'] ?? null),
+            dpvNoStat: $attributes['dpv_no_stat'] ?? null,
+            dpvVacant: $attributes['dpv_vacant'] ?? null,
+            elot: self::string($attributes['elot'] ?? null),
+            financeNumber: self::string($attributes['finance_number'] ?? null),
+            fipsCountyCode: self::string($attributes['fips_county_code'] ?? null),
+            firm: self::string($attributes['firm'] ?? null),
+            footnotes: self::string($attributes['footnotes'] ?? null),
+            geoCoded: $attributes['geo_coded'] ?? null,
+            lacsIndicator: $attributes['lacs_indicator'] ?? null,
+            lacsLinkFootnote: $attributes['lacs_link_footnote'] ?? null,
+            lacsLinkIndicator: $attributes['lacs_link_indicator'] ?? null,
+            latitude: self::string($attributes['latitude'] ?? null),
+            longitude: self::string($attributes['longitude'] ?? null),
+            parsedPmbDesignator: self::string($attributes['parsed_pmb_designator'] ?? null),
+            parsedPmbNumber: self::string($attributes['parsed_pmb_number'] ?? null),
+            parsedPostDirectional: self::string($attributes['parsed_post_directional'] ?? null),
+            parsedPreDirectional: self::string($attributes['parsed_pre_directional'] ?? null),
+            parsedPrimaryNumber: self::string($attributes['parsed_primary_number'] ?? null),
+            parsedStreetName: self::string($attributes['parsed_street_name'] ?? null),
+            parsedSuffix: self::string($attributes['parsed_suffix'] ?? null),
+            parsedUnitDesignator: self::string($attributes['parsed_unit_designator'] ?? null),
+            parsedUnitNumber: self::string($attributes['parsed_unit_number'] ?? null),
+            rdi: self::string($attributes['rdi'] ?? null),
+            recordType: $attributes['record_type'] ?? null,
+            state: self::string($attributes['state'] ?? null),
+            suiteLinkFootnote: $attributes['suite_link_footnote'] ?? null,
+            timeZone: self::string($attributes['time_zone'] ?? null),
+            urbanization: self::string($attributes['urbanization'] ?? null),
+            zipCode: self::string($attributes['zip_code'] ?? null),
         );
     }
 

@@ -28,7 +28,7 @@ final class AutocompleteResult implements ResponseContract
         /**
          * @var list<AddressSuggestion>
          */
-        public readonly array $hits,
+        public readonly mixed $hits,
     ) {}
 
     /**
@@ -37,14 +37,14 @@ final class AutocompleteResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            hits: array_map(static fn ($item) => AddressSuggestion::from($item), ($attributes['hits'] ?? throw self::missing('hits'))),
+            hits: self::map($attributes['hits'] ?? [], static fn ($item) => self::object($item, AddressSuggestion::from(...))),
         );
     }
 
     public function toArray(): array
     {
         return [
-            'hits' => array_map(static fn ($item) => $item->toArray(), $this->hits),
+            'hits' => self::exportList($this->hits),
         ];
     }
 }

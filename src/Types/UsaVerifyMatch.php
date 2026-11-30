@@ -28,64 +28,94 @@ final class UsaVerifyMatch implements ResponseContract
     private function __construct(
         /**
          * Submitted query
+         *
+         * @var string
          */
-        public readonly string $query,
+        public readonly mixed $query,
         /**
          * Submitted city
+         *
+         * @var string
          */
-        public readonly string $queryCity,
+        public readonly mixed $queryCity,
         /**
          * Submitted state
+         *
+         * @var string
          */
-        public readonly string $queryState,
+        public readonly mixed $queryState,
         /**
          * Submitted zip_code
+         *
+         * @var string
          */
-        public readonly string $queryZipCode,
+        public readonly mixed $queryZipCode,
         /**
          * Nearest matching address. A CASS verified address in the United States. Elsewhere, the address in the same format Retrieve Address returns, with the raw dataset record in `native`
+         *
+         * @var UsaCassVerifiedAddress|Address
          */
-        public readonly UsaCassVerifiedAddress|Address $match,
+        public readonly mixed $match,
         /**
          * The number of addresses we matched to the input. We return the closest match by default.
+         *
+         * @var int
          */
-        public readonly int $count,
+        public readonly mixed $count,
         /**
          * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. A partial address (e.g. 123 Main St) will have a fit of 1 even though it is missing city and zip code. Its confidence score will be less than 1 however because it is missing some crucial elements.
+         *
+         * @var float
          */
-        public readonly float $fit,
+        public readonly mixed $fit,
         /**
          * A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.
+         *
+         * @var float
          */
-        public readonly float $confidence,
+        public readonly mixed $confidence,
         /**
          * Additional information about the match.
+         *
+         * @var string
          */
-        public readonly string $matchInformation,
+        public readonly mixed $matchInformation,
         /**
          * Primary delivery address
+         *
+         * @var string
          */
-        public readonly string $addressLineOne,
+        public readonly mixed $addressLineOne,
         /**
          * Secondary address information
+         *
+         * @var string
          */
-        public readonly string $addressLineTwo,
+        public readonly mixed $addressLineTwo,
         /**
          * City name
+         *
+         * @var string
          */
-        public readonly string $city,
+        public readonly mixed $city,
         /**
          * State name
+         *
+         * @var string
          */
-        public readonly string $state,
+        public readonly mixed $state,
         /**
          * ZIP code
+         *
+         * @var string
          */
-        public readonly string $zipCode,
+        public readonly mixed $zipCode,
         /**
          * 2-letter ISO country code
+         *
+         * @var string
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
     ) {}
 
     /**
@@ -94,21 +124,21 @@ final class UsaVerifyMatch implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            query: $attributes['query'] ?? throw self::missing('query'),
-            queryCity: $attributes['query_city'] ?? throw self::missing('query_city'),
-            queryState: $attributes['query_state'] ?? throw self::missing('query_state'),
-            queryZipCode: $attributes['query_zip_code'] ?? throw self::missing('query_zip_code'),
-            match: self::hydrateMatch(($attributes['match'] ?? throw self::missing('match'))),
-            count: $attributes['count'] ?? throw self::missing('count'),
-            fit: $attributes['fit'] ?? throw self::missing('fit'),
-            confidence: $attributes['confidence'] ?? throw self::missing('confidence'),
-            matchInformation: $attributes['match_information'] ?? throw self::missing('match_information'),
-            addressLineOne: $attributes['address_line_one'] ?? throw self::missing('address_line_one'),
-            addressLineTwo: $attributes['address_line_two'] ?? throw self::missing('address_line_two'),
-            city: $attributes['city'] ?? throw self::missing('city'),
-            state: $attributes['state'] ?? throw self::missing('state'),
-            zipCode: $attributes['zip_code'] ?? throw self::missing('zip_code'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
+            query: self::string($attributes['query'] ?? null),
+            queryCity: self::string($attributes['query_city'] ?? null),
+            queryState: self::string($attributes['query_state'] ?? null),
+            queryZipCode: self::string($attributes['query_zip_code'] ?? null),
+            match: self::object($attributes['match'] ?? null, self::hydrateMatch(...)),
+            count: self::int($attributes['count'] ?? null),
+            fit: self::float($attributes['fit'] ?? null),
+            confidence: self::float($attributes['confidence'] ?? null),
+            matchInformation: self::string($attributes['match_information'] ?? null),
+            addressLineOne: self::string($attributes['address_line_one'] ?? null),
+            addressLineTwo: self::string($attributes['address_line_two'] ?? null),
+            city: self::string($attributes['city'] ?? null),
+            state: self::string($attributes['state'] ?? null),
+            zipCode: self::string($attributes['zip_code'] ?? null),
+            countryIso2: self::string($attributes['country_iso_2'] ?? null),
         );
     }
 
@@ -119,7 +149,7 @@ final class UsaVerifyMatch implements ResponseContract
             'query_city' => $this->queryCity,
             'query_state' => $this->queryState,
             'query_zip_code' => $this->queryZipCode,
-            'match' => $this->match->toArray(),
+            'match' => self::export($this->match),
             'count' => $this->count,
             'fit' => $this->fit,
             'confidence' => $this->confidence,
