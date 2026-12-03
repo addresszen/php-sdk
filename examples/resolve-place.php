@@ -8,7 +8,7 @@ require __DIR__.'/../vendor/autoload.php';
 
 $client = AddressZen::client('ak_test');
 
-$response = $client->resolvePlace('geonames_5128581');
+$response = $client->resolvePlace('geonames_5454627');
 
 $place = $response->result;
 

@@ -63,7 +63,7 @@ final class UsaVerifyMatch implements ResponseContract
          */
         public readonly mixed $count,
         /**
-         * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. A partial address (e.g. 123 Main St) will have a fit of 1 even though it is missing city and zip code. Its confidence score will be less than 1 however because it is missing some crucial elements.
+         * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. A partial address (e.g. 123 Main St) will have a fit of 1 even though it is missing city and ZIP code. Its confidence score will be less than 1 however because it is missing some crucial elements.
          *
          * @var float
          */

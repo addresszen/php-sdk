@@ -165,7 +165,7 @@ final class UsaCassVerifiedAddress implements ResponseContract
          */
         public readonly mixed $footnotes,
         /**
-         * Indicates whether the address was geo-coded
+         * Indicates whether the address was geocoded
          *
          * @var bool
          */

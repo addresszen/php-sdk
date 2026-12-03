@@ -241,7 +241,7 @@ trait Operations
     /**
      * List.
      *
-     * Returns a key's licensees, oldest first, up to 100 per request. The list omits canceled licensees. The key must be enabled for sub-licensing.
+     * Returns a key's licensees, oldest first, up to 100 per request. The list omits canceled licensees. The key must be enabled for sublicensing.
      *
      * Needs the Management Key.
      *
@@ -260,7 +260,7 @@ trait Operations
     /**
      * Create.
      *
-     * Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sub-licensing.
+     * Creates a licensee on a key and returns it with its generated `sl_` key. The key must be enabled for sublicensing.
      *
      * Needs the Management Key.
      *

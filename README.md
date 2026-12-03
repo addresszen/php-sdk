@@ -1,3 +1,5 @@
+<img src="https://docs.addresszen.com/img/sdks/php.svg" alt="" width="72">
+
 # AddressZen PHP SDK
 
 Typed calls to the AddressZen API over any PSR-18 HTTP client. PHP 8.2 or later.
