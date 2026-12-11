@@ -9,7 +9,7 @@ require __DIR__.'/../vendor/autoload.php';
 
 $client = AddressZen::client('ak_test');
 
-$response = $client->phoneNumberValidation(['query' => '+1 202 555 0123']);
+$response = $client->phoneNumberValidation(['query' => '+12025550100']);
 
 $result = $response->result;
 

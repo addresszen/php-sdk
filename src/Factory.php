@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AddressZen;
 
+use AddressZen\Exceptions\MissingApiKey;
 use AddressZen\Exceptions\MissingHttpClient;
 use AddressZen\Transporters\HttpTransporter;
 use AddressZen\ValueObjects\BaseUri;
@@ -47,11 +48,13 @@ final class Factory
 
     /**
      * The Management Key (`uk_…`) sent with key, licensee and config operations.
-     * Keep it on your server.
+     * Keep it on your server. `null`, `false` and `''` mean no key, so an unset
+     * `getenv()` passes straight through.
      */
-    public function withManagementKey(?string $managementKey): self
+    public function withManagementKey(string|false|null $managementKey): self
     {
-        $this->managementKey = $managementKey === null ? null : trim($managementKey);
+        $managementKey = is_string($managementKey) ? trim($managementKey) : '';
+        $this->managementKey = $managementKey === '' ? null : $managementKey;
 
         return $this;
     }
@@ -120,7 +123,7 @@ final class Factory
         $apiKey = $this->apiKey;
 
         if ($apiKey === null || $apiKey === '') {
-            throw new \InvalidArgumentException('An API key is required. Pass it to AddressZen::client() or Factory::withApiKey().');
+            throw new MissingApiKey();
         }
 
         try {
