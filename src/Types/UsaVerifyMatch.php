@@ -63,13 +63,13 @@ final class UsaVerifyMatch implements ResponseContract
          */
         public readonly mixed $count,
         /**
-         * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`.
+         * A score between 0 and 1.
          *
          * @var float
          */
         public readonly mixed $fit,
         /**
-         * A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.
+         * A score between 0 and 1.
          *
          * @var float
          */
@@ -105,7 +105,7 @@ final class UsaVerifyMatch implements ResponseContract
          */
         public readonly mixed $state,
         /**
-         * ZIP code
+         * ZIP+4 code (ZIP-ZIP4) when the address matches to a ZIP+4, such as `88310-5631`, otherwise the 5-digit ZIP code. Outside the United States, the postal code
          *
          * @var string
          */

@@ -69,7 +69,7 @@ trait Operations
     /**
      * Availability.
      *
-     * Returns public information on an API Key: whether it can be used right now (`available`), the search contexts the key is licensed for (`contexts`) and the context that best matches the caller's IP address (`context`).
+     * Returns whether an API key can be used now, the search contexts it is licensed for and the context that best matches the caller's IP address. The response reports these as `available`, `contexts` and `context`.
      *
      * @see https://docs.addresszen.com/docs/sdks/php/endpoints/key-availability
      */
@@ -207,7 +207,7 @@ trait Operations
     /**
      * Find Place.
      *
-     * Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.
+     * Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas at every level (such as states, counties and districts), capitals and towns that are the seat of an administrative area. Other towns and villages are not covered, nor are districts within a town or city: a county seat matches, a district inside it does not. Historical places are excluded.
      *
      * @param  FindPlaceParams  $params
      *
@@ -313,7 +313,7 @@ trait Operations
     /**
      * Update.
      *
-     * Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
+     * Updates a licensee's address, ZIP or postal code, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation.
      *
      * Needs the Management Key.
      *
@@ -385,7 +385,7 @@ trait Operations
     /**
      * Retrieve.
      *
-     * Returns a configuration by name. This request needs no `user_token`, so a browser integration can read its own configuration at runtime.
+     * Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.
      *
      * @see https://docs.addresszen.com/docs/sdks/php/endpoints/retrieve-config
      */
@@ -453,7 +453,7 @@ trait Operations
     /**
      * Phone Number Validation.
      *
-     * Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.
+     * Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.
      *
      * @param  PhoneNumberValidationParams  $params
      *
